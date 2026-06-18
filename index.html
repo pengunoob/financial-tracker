@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Personal Finance Workspace</p>
+        <h1>Financial Tracker</h1>
+      </div>
+      <div class="topbar-summary" aria-live="polite">
+        <div>
+          <span>Savings</span>
+          <strong id="summarySavings">$0</strong>
+        </div>
+        <div>
+          <span>Upcoming</span>
+          <strong id="summaryUpcoming">$0</strong>
+        </div>
+        <div>
+          <span id="summarySheetLabel">This Week</span>
+          <strong id="summaryWeekly">$0</strong>
+        </div>
+      </div>
+    </header>
+
+    <nav class="primary-tabs" aria-label="Financial tracker sections">
+      <div class="primary-tabs-inner" role="tablist">
+        <button class="tab-button is-active" type="button" role="tab" id="tab-savings" aria-selected="true" aria-controls="panel-savings" data-tab-target="savings">Savings Goal</button>
+        <button class="tab-button" type="button" role="tab" id="tab-expenses" aria-selected="false" aria-controls="panel-expenses" data-tab-target="expenses" tabindex="-1">Regular Expenses</button>
+        <button class="tab-button" type="button" role="tab" id="tab-spreadsheet" aria-selected="false" aria-controls="panel-spreadsheet" data-tab-target="spreadsheet" tabindex="-1">Spreadsheet</button>
+      </div>
+    </nav>
+
+    <main class="tab-panels">
+      <section class="section-band savings-band tab-panel" id="panel-savings" role="tabpanel" aria-labelledby="tab-savings" data-tab-panel="savings">
+        <div class="section-inner savings-grid">
+          <div class="section-heading">
+            <p class="eyebrow">Goal One</p>
+            <h2 id="savingsTitle">Savings Goal</h2>
+          </div>
+
+          <form class="tool-panel goal-form" id="goalForm">
+            <div class="field-row">
+              <label for="goalName">Goal name</label>
+              <input id="goalName" name="goalName" type="text" placeholder="Emergency fund" autocomplete="off">
+            </div>
+            <div class="form-grid">
+              <div class="field-row">
+                <label for="goalTarget">Target amount</label>
+                <input id="goalTarget" name="goalTarget" type="number" min="0" step="0.01" placeholder="5000">
+              </div>
+              <div class="field-row">
+                <label for="goalSaved">Current savings</label>
+                <input id="goalSaved" name="goalSaved" type="number" min="0" step="0.01" placeholder="1200">
+              </div>
+              <div class="field-row">
+                <label for="goalDate">Target date</label>
+                <input id="goalDate" name="goalDate" type="date">
+              </div>
+            </div>
+            <button type="submit" class="button primary">Save Goal</button>
+          </form>
+
+          <div class="tool-panel progress-panel">
+            <div class="goal-meter">
+              <div class="progress-ring" aria-hidden="true">
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="goal-details">
+                <p id="activeGoalName">No active goal</p>
+                <h3 id="activeGoalAmount">$0 saved</h3>
+                <span id="activeGoalRemaining">$0 remaining</span>
+              </div>
+            </div>
+            <div class="progress-track" aria-label="Savings progress">
+              <span id="progressFill"></span>
+            </div>
+            <form class="contribution-form" id="contributionForm">
+              <div class="field-row">
+                <label for="contributionAmount">Add money</label>
+                <input id="contributionAmount" name="contributionAmount" type="number" min="0" step="0.01" placeholder="100">
+              </div>
+              <div class="field-row">
+                <label for="contributionNote">Note</label>
+                <input id="contributionNote" name="contributionNote" type="text" placeholder="Paycheck transfer" autocomplete="off">
+              </div>
+              <button type="submit" class="button">Add</button>
+            </form>
+            <div class="history-list" id="contributionHistory" aria-live="polite"></div>
+          </div>
+
+          <aside class="tool-panel projection-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Projection</p>
+                <h3>Goal Forecast</h3>
+              </div>
+              <strong id="projectionStatus">Building pace</strong>
+            </div>
+            <div class="metric-grid">
+              <div>
+                <span>Average contribution</span>
+                <strong id="projectionAverage">$0</strong>
+              </div>
+              <div>
+                <span>Estimated finish</span>
+                <strong id="projectionDate">Not enough data</strong>
+              </div>
+              <div>
+                <span>Needed monthly</span>
+                <strong id="projectionMonthly">$0</strong>
+              </div>
+            </div>
+            <p id="projectionInsight">Add a few contributions to build a more useful forecast.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-band tab-panel" id="panel-expenses" role="tabpanel" aria-labelledby="tab-expenses" data-tab-panel="expenses" hidden>
+        <div class="section-inner">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">Goal Two</p>
+              <h2 id="expensesTitle">Regular Expenses</h2>
+            </div>
+            <div class="stat-line">
+              <span>Monthly estimate</span>
+              <strong id="monthlyEstimate">$0</strong>
+            </div>
+          </div>
+
+          <div class="expenses-layout">
+            <form class="tool-panel expense-form" id="expenseForm">
+              <div class="form-grid">
+                <div class="field-row">
+                  <label for="expenseName">Name</label>
+                  <input id="expenseName" name="expenseName" type="text" placeholder="Rent" autocomplete="off" required>
+                </div>
+                <div class="field-row">
+                  <label for="expenseAmount">Amount</label>
+                  <input id="expenseAmount" name="expenseAmount" type="number" min="0" step="0.01" placeholder="1200" required>
+                </div>
+                <div class="field-row">
+                  <label for="expenseFrequency">Frequency</label>
+                  <select id="expenseFrequency" name="expenseFrequency">
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                    <option value="quarterly">Quarterly</option>
+                    <option value="yearly">Yearly</option>
+                  </select>
+                </div>
+                <div class="field-row">
+                  <label for="expenseDue">Next due</label>
+                  <input id="expenseDue" name="expenseDue" type="date" required>
+                </div>
+              </div>
+              <button type="submit" class="button primary">Add Expense</button>
+            </form>
+
+            <div class="expense-list" id="expenseList" aria-live="polite"></div>
+          </div>
+
+          <div class="tool-panel activity-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">History</p>
+                <h3>Expense History</h3>
+              </div>
+              <button type="button" class="button quiet" id="clearHistory">Clear History</button>
+            </div>
+            <div class="activity-list" id="expenseHistoryLog" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-band weekly-band tab-panel" id="panel-spreadsheet" role="tabpanel" aria-labelledby="tab-spreadsheet" data-tab-panel="spreadsheet" hidden>
+        <div class="section-inner">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">Goal Three</p>
+              <h2 id="weeklyTitle">Weekly Expense Spreadsheet</h2>
+            </div>
+            <div class="week-tools">
+              <div class="segmented-control" role="radiogroup" aria-label="Spreadsheet period">
+                <label>
+                  <input type="radio" name="sheetMode" value="weekly" checked>
+                  <span>Weekly</span>
+                </label>
+                <label>
+                  <input type="radio" name="sheetMode" value="daily">
+                  <span>Daily</span>
+                </label>
+              </div>
+              <label for="weekStart" id="sheetDateLabel">Week of</label>
+              <input id="weekStart" type="date">
+              <button type="button" class="button quiet" id="clearWeek">Clear</button>
+              <button type="button" class="button quiet" id="exportWeek">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="spreadsheet-layout">
+            <div class="spreadsheet-wrap">
+              <table class="expense-sheet" id="weeklySheet">
+                <thead>
+                  <tr>
+                    <th scope="col" id="sheetFirstColumn">Day</th>
+                    <th scope="col">Groceries</th>
+                    <th scope="col">Transit</th>
+                    <th scope="col">Dining</th>
+                    <th scope="col">Household</th>
+                    <th scope="col">Other</th>
+                    <th scope="col">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyBody"></tbody>
+                <tfoot>
+                  <tr id="weeklyTotalsRow"></tr>
+                </tfoot>
+              </table>
+            </div>
+            <aside class="tool-panel weekly-insight">
+              <div>
+                <span id="sheetTotalLabel">Weekly total</span>
+                <strong id="weeklyTotal">$0</strong>
+              </div>
+              <canvas id="weeklyChart" width="420" height="220" aria-label="Weekly expense chart"></canvas>
+              <p id="largestCategory">No expenses logged yet.</p>
+            </aside>
+          </div>
+
+          <div class="tool-panel trend-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Trends</p>
+                <h3 id="trendTitle">Spending Trends</h3>
+              </div>
+              <div class="stat-line compact-stat">
+                <span id="trendCompareLabel">Change</span>
+                <strong id="trendChange">$0</strong>
+              </div>
+            </div>
+            <div class="trend-content">
+              <canvas id="trendChart" width="760" height="240" aria-label="Spending trend chart"></canvas>
+              <div class="trend-summary">
+                <div class="metric-grid">
+                  <div>
+                    <span id="trendCurrentLabel">Current period</span>
+                    <strong id="trendCurrent">$0</strong>
+                  </div>
+                  <div>
+                    <span id="trendPreviousLabel">Previous period</span>
+                    <strong id="trendPrevious">$0</strong>
+                  </div>
+                  <div>
+                    <span id="trendAverageLabel">Average</span>
+                    <strong id="trendAverage">$0</strong>
+                  </div>
+                </div>
+                <p id="trendInsight">Start logging expenses to see spending patterns.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
